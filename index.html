@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noor - Islamic Companion App</title>
+    <style>
+        :root {
+            --bg: #faf8f4;
+            --card-bg: #ffffff;
+            --primary: #0a4a3f;
+            --primary-light: #0d5f52;
+            --gold: #b8944b;
+            --gold-light: #d4b978;
+            --gold-pale: #f5ecd7;
+            --text: #2c2c2c;
+            --text-light: #5c5c5c;
+            --text-muted: #888;
+            --border: #e8e3d8;
+            --shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.10);
+            --radius: 18px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-arabic: 'Noto Naskh Arabic', 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
+            --font-main: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: var(--font-main);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image:
+                radial-gradient(ellipse at 50% 0%, rgba(10, 74, 63, 0.03) 0%, transparent 70%),
+                radial-gradient(ellipse at 80% 100%, rgba(184, 148, 75, 0.04) 0%, transparent 60%);
+            background-attachment: fixed;
+            padding-bottom: 100px;
+        }
+
+        /* ── Header ─────────────────────── */
+        .header {
+            width: 100%;
+            max-width: 600px;
+            padding: 20px 20px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: linear-gradient(180deg, #faf8f4 70%, #faf8f4f0 85%, transparent);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(10, 74, 63, 0.25);
+        }
+        .app-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+        .app-subtitle {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: -2px;
+        }
+
+        /* ── Navigation Tabs ────────────── */
+        .nav-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 14px 16px 8px;
+            max-width: 600px;
+            width: 100%;
+            position: sticky;
+            top: 90px;
+            z-index: 99;
+            background: transparent;
+        }
+        .nav-tab {
+            padding: 9px 16px;
+            border-radius: 25px;
+            border: 1.5px solid var(--border);
+            background: var(--card-bg);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-light);
+            transition: var(--transition);
+            white-space: nowrap;
+            user-select: none;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+        }
+        .nav-tab:hover {
+            border-color: var(--gold-light);
+            color: var(--primary);
+            background: #fdfcf8;
+        }
+        .nav-tab.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 4px 14px rgba(10, 74, 63, 0.3);
+            font-weight: 600;
+        }
+
+        /* ── Main Container ─────────────── */
+        .main-container {
+            width: 100%;
+            max-width: 600px;
+            padding: 8px 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .section {
+            display: none;
+            animation: fadeSlideIn 0.4s ease;
+        }
+        .section.active {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── Cards ──────────────────────── */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px 18px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .card-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .card-icon.teal {
+            background: #e8f5f2;
+            color: var(--primary);
+        }
+        .card-icon.gold {
+            background: var(--gold-pale);
+            color: var(--gold);
+        }
+        .card-title {
+            font-weight: 650;
+            font-size: 1.05rem;
+            color: var(--text);
+        }
+        .card-subtitle {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* ── Prayer Times ───────────────── */
+        .hijri-date {
+            text-align: center;
+            padding: 10px 0 6px;
+            font-size: 1rem;
+            color: var(--gold);
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        .hijri-date .arabic {
+            font-family: var(--font-arabic);
+            font-size: 1.3rem;
+            display: block;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+        .next-prayer-alert {
+            text-align: center;
+            background: linear-gradient(135deg, #e8f5f2, #f5ecd7);
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+        .next-prayer-alert .countdown {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0a4a3f;
+            display: block;
+        }
+        .prayer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .prayer-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            background: #fafaf7;
+            border: 1px solid transparent;
+            transition: var(--transition);
+            cursor: default;
+        }
+        .prayer-item:hover {
+            border-color: var(--gold-light);
+            background: #fdfcf6;
+        }
+        .prayer-item.next {
+            background: linear-gradient(135deg, #e8f5f2, #f5ecd7);
+            border-color: var(--gold-light);
+            font-weight: 700;
+            box-shadow: 0 2px 10px rgba(184, 148, 75, 0.15);
+        }
+        .prayer-name {
+            font-weight: 500;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+        .prayer-time {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+        .prayer-item.next .prayer-time {
+            color: #0a4a3f;
+            font-size: 1rem;
+        }
+
+        /* ── Quran Section ──────────────── */
+        .quran-verse {
+            text-align: center;
+            padding: 16px 10px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: var(--radius-sm);
+        }
+        .quran-verse:last-child {
+            border-bottom: none;
+        }
+        .quran-verse:hover {
+            background: #fdfcf6;
+        }
+        .quran-arabic {
+            font-family: var(--font-arabic);
+            font-size: 1.7rem;
+            line-height: 2.4;
+            color: var(--primary);
+            direction: rtl;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+        .quran-translation {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-style: italic;
+            line-height: 1.5;
+        }
+        .quran-translit {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+        .quran-surah-name {
+            font-weight: 700;
+            color: var(--gold);
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .audio-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 14px;
+            border-radius: 20px;
+            border: 1.5px solid var(--gold-light);
+            background: transparent;
+            cursor: pointer;
+            color: var(--gold);
+            font-weight: 500;
+            font-size: 0.8rem;
+            transition: var(--transition);
+            margin-top: 6px;
+        }
+        .audio-btn:hover {
+            background: var(--gold-pale);
+        }
+        .audio-btn.playing {
+            background: var(--gold);
+            color: #fff;
+            border-color: var(--gold);
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(184, 148, 75, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 0 14px rgba(184, 148, 75, 0);
+            }
+        }
+
+        /* ── Tasbih Counter ─────────────── */
+        .tasbih-container {
+            text-align: center;
+            padding: 10px 0;
+        }
+        .tasbih-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.15s ease;
+            background: linear-gradient(145deg, #ffffff, #f0ede4);
+            border: 4px solid var(--gold-light);
+            box-shadow: 0 8px 32px rgba(184, 148, 75, 0.18), inset 0 2px 8px rgba(255, 255, 255, 0.8);
+            position: relative;
+        }
+        .tasbih-circle:active {
+            transform: scale(0.94);
+            border-color: var(--gold);
+            box-shadow: 0 4px 16px rgba(184, 148, 75, 0.3), inset 0 4px 12px rgba(0, 0, 0, 0.06);
+            background: linear-gradient(145deg, #f5f0e5, #e8e0d0);
+        }
+        .tasbih-count {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+            transition: var(--transition);
+        }
+        .tasbih-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .tasbih-target {
+            font-size: 0.8rem;
+            color: var(--gold);
+            margin-top: 2px;
+        }
+        .tasbih-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            letter-spacing: 0.3px;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--text-light);
+        }
+        .btn-outline:hover {
+            border-color: var(--gold-light);
+            color: var(--primary);
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(10, 74, 63, 0.3);
+        }
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(10, 74, 63, 0.35);
+        }
+        .btn-gold {
+            background: var(--gold);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(184, 148, 75, 0.3);
+        }
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 0.78rem;
+            border-radius: 20px;
+        }
+        .tasbih-phrase-select {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .phrase-chip {
+            padding: 7px 14px;
+            border-radius: 20px;
+            border: 1.5px solid var(--border);
+            background: #fff;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: var(--transition);
+            font-family: var(--font-arabic);
+            direction: rtl;
+        }
+        .phrase-chip:hover {
+            border-color: var(--gold-light);
+        }
+        .phrase-chip.active {
+            background: var(--gold-pale);
+            border-color: var(--gold);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* ── Duas ───────────────────────── */
+        .dua-card {
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            background: #fdfcf8;
+            border: 1px solid var(--border);
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .dua-card:hover {
+            border-color: var(--gold-light);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .dua-arabic {
+            font-family: var(--font-arabic);
+            font-size: 1.4rem;
+            direction: rtl;
+            text-align: right;
+            color: var(--primary);
+            line-height: 2;
+            margin-bottom: 4px;
+        }
+        .dua-translation {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+        .dua-category {
+            font-size: 0.72rem;
+            color: var(--gold);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        /* ── 99 Names ──────────────────── */
+        .names-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 8px;
+        }
+        .name-card {
+            text-align: center;
+            padding: 14px 8px;
+            border-radius: var(--radius-sm);
+            background: #fdfcf8;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .name-card:hover {
+            border-color: var(--gold-light);
+            background: #fff;
+            box-shadow: var(--shadow);
+            transform: translateY(-2px);
+        }
+        .name-arabic {
+            font-family: var(--font-arabic);
+            font-size: 1.3rem;
+            color: var(--primary);
+            direction: rtl;
+        }
+        .name-translit {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .name-meaning {
+            font-size: 0.7rem;
+            color: var(--gold);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+        .name-number {
+            font-size: 0.65rem;
+            color: #bbb;
+            display: block;
+        }
+
+        /* ── Qibla Compass ─────────────── */
+        .compass-container {
+            text-align: center;
+            padding: 20px 0;
+        }
+        .compass-outer {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            margin: 0 auto;
+            position: relative;
+            background: linear-gradient(145deg, #fdfcf8, #f0ede4);
+            border: 5px solid var(--gold-light);
+            box-shadow: 0 8px 32px rgba(184, 148, 75, 0.2), inset 0 2px 10px rgba(255, 255, 255, 0.6);
+            transition: transform 0.5s ease-out;
+        }
+        .compass-needle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 4px;
+            height: 45%;
+            background: linear-gradient(to top, #c0392b, #e74c3c);
+            border-radius: 3px;
+            transform-origin: bottom center;
+            transform: translate(-50%, -100%) rotate(0deg);
+            transition: transform 0.4s ease-out;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+        .compass-needle::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 16px solid #c0392b;
+        }
+        .compass-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            z-index: 2;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        .compass-label {
+            position: absolute;
+            font-weight: 700;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        .compass-label.n {
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #c0392b;
+            font-size: 0.85rem;
+        }
+        .compass-label.s {
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .compass-label.e {
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .compass-label.w {
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .qibla-info {
+            text-align: center;
+            margin-top: 12px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+        .qibla-degrees {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        /* ── Toast ──────────────────────── */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            z-index: 999;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ── Responsive ────────────────── */
+        @media (max-width: 420px) {
+            .prayer-grid {
+                grid-template-columns: 1fr;
+            }
+            .names-grid {
+                grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+                gap: 5px;
+            }
+            .nav-tab {
+                padding: 7px 11px;
+                font-size: 0.76rem;
+            }
+            .tasbih-circle {
+                width: 150px;
+                height: 150px;
+            }
+            .tasbih-count {
+                font-size: 2.8rem;
+            }
+            .compass-outer {
+                width: 180px;
+                height: 180px;
+            }
+            .quran-arabic {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <div class="header">
+        <div class="header-top">
+            <div class="logo-icon">☾</div>
+            <div>
+                <div class="app-title">Noor</div>
+                <div class="app-subtitle">Islamic Companion</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ NAVIGATION ═══════════ -->
+    <div class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-section="prayer">🕌 Prayer</button>
+        <button class="nav-tab" data-section="quran">📖 Quran</button>
+        <button class="nav-tab" data-section="tasbih">📿 Tasbih</button>
+        <button class="nav-tab" data-section="duas">🤲 Duas</button>
+        <button class="nav-tab" data-section="names">💎 99 Names</button>
+        <button class="nav-tab" data-section="qibla">🕋 Qibla</button>
+    </div>
+
+    <!-- ═══════════ MAIN CONTENT ═══════════ -->
+    <div class="main-container">
+
+        <!-- ── Prayer Times Section ── -->
+        <div class="section active" id="section-prayer">
+            <div class="card">
+                <div class="hijri-date" id="hijriDate">
+                    <span class="arabic">... loading ...</span>
+                    <span id="hijriGregorian"></span>
+                </div>
+                <div class="next-prayer-alert" id="nextPrayerAlert">
+                    <span id="nextPrayerLabel">Next Prayer</span>
+                    <span class="countdown" id="nextPrayerCountdown">--:--:--</span>
+                </div>
+                <div class="prayer-grid" id="prayerGrid">
+                    <div class="prayer-item"><span class="prayer-name">Loading...</span><span class="prayer-time">--</span></div>
+                </div>
+                <div style="text-align:center;margin-top:10px;font-size:0.7rem;color:var(--text-muted);">
+                    📍 <span id="locationInfo">Detecting location...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Quran Section ── -->
+        <div class="section" id="section-quran">
+            <div class="card" id="quranContent"></div>
+        </div>
+
+        <!-- ── Tasbih Section ── -->
+        <div class="section" id="section-tasbih">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon teal">📿</div>
+                    <div>
+                        <div class="card-title">Digital Tasbih</div>
+                        <div class="card-subtitle">Track your dhikr</div>
+                    </div>
+                </div>
+                <div class="tasbih-phrase-select" id="tasbihPhrases">
+                    <span class="phrase-chip active" data-phrase="SubhanAllah" data-target="33">سُبْحَانَ ٱللَّٰه</span>
+                    <span class="phrase-chip" data-phrase="Alhamdulillah" data-target="33">ٱلْحَمْدُ لِلَّٰه</span>
+                    <span class="phrase-chip" data-phrase="Allahu Akbar" data-target="34">ٱللَّٰهُ أَكْبَر</span>
+                    <span class="phrase-chip" data-phrase="La ilaha illa Allah" data-target="100">لَا إِلَٰهَ إِلَّا ٱللَّٰه</span>
+                    <span class="phrase-chip" data-phrase="Astaghfirullah" data-target="100">أَسْتَغْفِرُ ٱللَّٰه</span>
+                    <span class="phrase-chip" data-phrase="Salawat" data-target="100">ﷺ</span>
+                </div>
+                <div class="tasbih-container">
+                    <div class="tasbih-circle" id="tasbihCircle">
+                        <span class="tasbih-count" id="tasbihCount">0</span>
+                        <span class="tasbih-label" id="tasbihPhraseLabel">SubhanAllah</span>
+                        <span class="tasbih-target" id="tasbihTarget">Target: 33</span>
+                    </div>
+                    <div class="tasbih-controls">
+                        <button class="btn btn-outline btn-sm" id="tasbihUndo">↩ Undo</button>
+                        <button class="btn btn-outline btn-sm" id="tasbihReset">🔄 Reset</button>
+                        <button class="btn btn-gold btn-sm" id="tasbihSave">💾 Save</button>
+                    </div>
+                    <div style="margin-top:10px;font-size:0.75rem;color:var(--text-muted);" id="tasbihTotalToday">
+                        Total today: 0 dhikr
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Duas Section ── -->
+        <div class="section" id="section-duas">
+            <div class="card" id="duasContent"></div>
+        </div>
+
+        <!-- ── 99 Names Section ── -->
+        <div class="section" id="section-names">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon gold">💎</div>
+                    <div>
+                        <div class="card-title">Asma-ul-Husna</div>
+                        <div class="card-subtitle">The 99 Beautiful Names of Allah</div>
+                    </div>
+                </div>
+                <div class="names-grid" id="namesGrid"></div>
+            </div>
+        </div>
+
+        <!-- ── Qibla Section ── -->
+        <div class="section" id="section-qibla">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon teal">🕋</div>
+                    <div>
+                        <div class="card-title">Qibla Direction</div>
+                        <div class="card-subtitle">Find the direction to the Kaaba</div>
+                    </div>
+                </div>
+                <div class="compass-container">
+                    <div class="compass-outer" id="compassOuter">
+                        <div class="compass-label n">N</div>
+                        <div class="compass-label s">S</div>
+                        <div class="compass-label e">E</div>
+                        <div class="compass-label w">W</div>
+                        <div class="compass-needle" id="compassNeedle"></div>
+                        <div class="compass-center"></div>
+                    </div>
+                    <div class="qibla-info">
+                        Qibla bearing: <span class="qibla-degrees" id="qiblaDegrees">--°</span>
+                        <br><small id="qiblaStatus">Enable compass permissions for live direction</small>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-sm" id="enableCompass" style="display:block;margin:0 auto;">
+                    🧭 Enable Compass
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ TOAST ═══════════ -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        (function() {
+            // ═══════════════════════════════════════
+            //  GLOBAL STATE
+            // ═══════════════════════════════════════
+            const STATE = {
+                activeSection: 'prayer',
+                prayerTimes: null,
+                hijriData: null,
+                userLat: null,
+                userLng: null,
+                userCity: 'Unknown',
+                tasbih: {
+                    phrase: 'SubhanAllah',
+                    count: 0,
+                    target: 33,
+                    totalToday: 0,
+                    history: []
+                },
+                qiblaBearing: null,
+                compassHeading: 0,
+                compassEnabled: false,
+            };
+
+            // Load saved tasbih data
+            const savedTasbih = localStorage.getItem('noor_tasbih');
+            if (savedTasbih) {
+                try {
+                    const parsed = JSON.parse(savedTasbih);
+                    const today = new Date().toDateString();
+                    if (parsed.date === today) {
+                        STATE.tasbih = { ...STATE.tasbih, ...parsed };
+                    } else {
+                        STATE.tasbih.totalToday = 0;
+                        STATE.tasbih.count = 0;
+                        STATE.tasbih.history = [];
+                    }
+                } catch (e) { /* ignore */ }
+            }
+
+            // ═══════════════════════════════════════
+            //  DOM REFS
+            // ═══════════════════════════════════════
+            const $ = (sel) => document.querySelector(sel);
+            const $$ = (sel) => document.querySelectorAll(sel);
+
+            const navTabs = $('#navTabs');
+            const prayerGrid = $('#prayerGrid');
+            const hijriDateEl = $('#hijriDate');
+            const hijriGregorianEl = $('#hijriGregorian');
+            const nextPrayerLabel = $('#nextPrayerLabel');
+            const nextPrayerCountdown = $('#nextPrayerCountdown');
+            const locationInfo = $('#locationInfo');
+            const quranContent = $('#quranContent');
+            const duasContent = $('#duasContent');
+            const namesGrid = $('#namesGrid');
+            const tasbihCountEl = $('#tasbihCount');
+            const tasbihPhraseLabel = $('#tasbihPhraseLabel');
+            const tasbihTargetEl = $('#tasbihTarget');
+            const tasbihTotalToday = $('#tasbihTotalToday');
+            const tasbihCircle = $('#tasbihCircle');
+            const compassOuter = $('#compassOuter');
+            const compassNeedle = $('#compassNeedle');
+            const qiblaDegreesEl = $('#qiblaDegrees');
+            const qiblaStatus = $('#qiblaStatus');
+            const toast = $('#toast');
+
+            // ═══════════════════════════════════════
+            //  TOAST
+            // ═══════════════════════════════════════
+            let toastTimeout;
+
+            function showToast(msg) {
+                toast.textContent = msg;
+                toast.classList.add('show');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => toast.classList.remove('show'), 2200);
+            }
+
+            // ═══════════════════════════════════════
+            //  NAVIGATION
+            // ═══════════════════════════════════════
+            navTabs.addEventListener('click', (e) => {
+                const tab = e.target.closest('.nav-tab');
+                if (!tab) return;
+                const section = tab.dataset.section;
+                switchSection(section);
+            });
+
+            function switchSection(section) {
+                STATE.activeSection = section;
+                $$('.nav-tab').forEach(t => t.classList.remove('active'));
+                const activeTab = document.querySelector(`.nav-tab[data-section="${section}"]`);
+                if (activeTab) activeTab.classList.add('active');
+                $$('.section').forEach(s => s.classList.remove('active'));
+                const sectionEl = document.getElementById(`section-${section}`);
+                if (sectionEl) sectionEl.classList.add('active');
+                if (section === 'qibla' && STATE.compassEnabled) startCompass();
+            }
+
+            // ═══════════════════════════════════════
+            //  LOCATION & PRAYER TIMES
+            // ═══════════════════════════════════════
+            function getUserLocation() {
+                return new Promise((resolve, reject) => {
+                    if (!navigator.geolocation) {
+                        reject(new Error('Geolocation not supported'));
+                        return;
+                    }
+                    navigator.geolocation.getCurrentPosition(
+                        (pos) => {
+                            STATE.userLat = pos.coords.latitude;
+                            STATE.userLng = pos.coords.longitude;
+                            resolve({ lat: STATE.userLat, lng: STATE.userLng });
+                        },
+                        (err) => {
+                            // Fallback to IP-based or default (Mecca as default for demo)
+                            STATE.userLat = 21.4225;
+                            STATE.userLng = 39.8262;
+                            STATE.userCity = 'Mecca (default)';
+                            reject(err);
+                        }, { timeout: 8000, enableHighAccuracy: true }
+                    );
+                });
+            }
+
+            async function fetchPrayerTimes(lat, lng) {
+                const date = new Date();
+                const dateStr = `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+                const url =
+                    `https://api.aladhan.com/v1/timings/${dateStr}?latitude=${lat}&longitude=${lng}&method=2&adjustment=1`;
+
+                try {
+                    const resp = await fetch(url);
+                    const data = await resp.json();
+                    if (data.code === 200) {
+                        STATE.prayerTimes = data.data.timings;
+                        STATE.hijriData = data.data.date.hijri;
+                        STATE.userCity = data.data.meta.timezone || 'Your Location';
+                        renderPrayerTimes();
+                        renderHijriDate();
+                    }
+                } catch (err) {
+                    console.warn('API fetch failed, using fallback', err);
+                    useFallbackPrayerTimes();
+                }
+            }
+
+            function useFallbackPrayerTimes() {
+                const now = new Date();
+                const h = now.getHours();
+                const m = now.getMinutes();
+                STATE.prayerTimes = {
+                    Fajr: '05:15',
+                    Sunrise: '06:40',
+                    Dhuhr: '12:30',
+                    Asr: '15:45',
+                    Maghrib: '18:20',
+                    Isha: '19:50',
+                };
+                STATE.hijriData = { day: '15', month: { en: 'Rajab', ar: 'رَجَب' }, year: '1446',
+                    weekday: { en: 'Monday' } };
+                STATE.userCity = 'Offline Mode';
+                renderPrayerTimes();
+                renderHijriDate();
+            }
+
+            function renderPrayerTimes() {
+                const timings = STATE.prayerTimes;
+                if (!timings) return;
+                const prayers = [
+                    { name: 'Fajr', key: 'Fajr', icon: '🌅' },
+                    { name: 'Sunrise', key: 'Sunrise', icon: '☀️' },
+                    { name: 'Dhuhr', key: 'Dhuhr', icon: '🌤️' },
+                    { name: 'Asr', key: 'Asr', icon: '🌇' },
+                    { name: 'Maghrib', key: 'Maghrib', icon: '🌆' },
+                    { name: 'Isha', key: 'Isha', icon: '🌙' },
+                ];
+
+                const now = new Date();
+                const currentMinutes = now.getHours() * 60 + now.getMinutes();
+                let nextPrayerKey = null;
+                let nextPrayerMinutes = Infinity;
+
+                const prayerEntries = prayers.map(p => {
+                    const timeStr = timings[p.key] || '--:--';
+                    const [ph, pm] = timeStr.split(':').map(Number);
+                    const prayerMinutes = ph * 60 + pm;
+                    if (prayerMinutes > currentMinutes && prayerMinutes < nextPrayerMinutes) {
+                        nextPrayerMinutes = prayerMinutes;
+                        nextPrayerKey = p.key;
+                    }
+                    return { ...p, timeStr, prayerMinutes };
+                });
+
+                // If no prayer is later today, next is Fajr tomorrow
+                if (!nextPrayerKey) {
+                    nextPrayerKey = 'Fajr';
+                    const fajrEntry = prayerEntries.find(pe => pe.key === 'Fajr');
+                    nextPrayerMinutes = fajrEntry ? fajrEntry.prayerMinutes + 24 * 60 : currentMinutes + 600;
+                }
+
+                STATE.nextPrayerKey = nextPrayerKey;
+                STATE.nextPrayerMinutes = nextPrayerMinutes;
+
+                prayerGrid.innerHTML = prayerEntries.map(pe => {
+                    const isNext = pe.key === nextPrayerKey;
+                    return `
+                <div class="prayer-item${isNext ? ' next' : ''}">
+                  <span class="prayer-name">${pe.icon} ${pe.name}</span>
+                  <span class="prayer-time">${pe.timeStr}</span>
+                </div>`;
+                }).join('');
+
+                updateNextPrayerDisplay();
+                locationInfo.textContent = STATE.userCity || 'Your Location';
+            }
+
+            function updateNextPrayerDisplay() {
+                if (!STATE.nextPrayerKey || !STATE.nextPrayerMinutes) return;
+                const now = new Date();
+                const currentMinutes = now.getHours() * 60 + now.getMinutes();
+                let diff = STATE.nextPrayerMinutes - currentMinutes;
+                if (diff < 0) diff += 24 * 60;
+                const hrs = Math.floor(diff / 60);
+                const mins = Math.floor(diff % 60);
+                const secs = 59 - now.getSeconds();
+                nextPrayerCountdown.textContent =
+                    `${String(hrs).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+                const prayerNames = { Fajr: 'Fajr', Sunrise: 'Sunrise', Dhuhr: 'Dhuhr', Asr: 'Asr', Maghrib: 'Maghrib',
+                    Isha: 'Isha' };
+                nextPrayerLabel.textContent = `Next: ${prayerNames[STATE.nextPrayerKey] || STATE.nextPrayerKey}`;
+            }
+
+            function renderHijriDate() {
+                const h = STATE.hijriData;
+                if (!h) return;
+                const arabicMonth = h.month.ar || h.month.en;
+                hijriDateEl.querySelector('.arabic').textContent =
+                    `${h.day} ${arabicMonth} ${h.year} هـ`;
+                const gregDate = new Date();
+                hijriGregorianEl.textContent =
+                    gregDate.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            }
+
+            // Countdown timer
+            setInterval(() => {
+                if (STATE.activeSection === 'prayer' && STATE.prayerTimes) {
+                    updateNextPrayerDisplay();
+                }
+            }, 1000);
+
+            // Refresh prayer times every 30 min
+            setInterval(() => {
+                if (STATE.userLat && STATE.userLng) {
+                    fetchPrayerTimes(STATE.userLat, STATE.userLng);
+                }
+            }, 30 * 60 * 1000);
+
+            // ═══════════════════════════════════════
+            //  QURAN DATA
+            // ═══════════════════════════════════════
+            const quranData = [
+                {
+                    surah: 'Al-Fatiha (The Opening)',
+                    ayah: '1-7',
+                    arabic: 'بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ﴿١﴾ ٱلْحَمْدُ لِلَّٰهِ رَبِّ ٱلْعَٰلَمِينَ ﴿٢﴾ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ﴿٣﴾ مَٰلِكِ يَوْمِ ٱلدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾ ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ ﴿٦﴾ صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ ﴿٧﴾',
+                    translit: 'Bismillahir Rahmanir Raheem. Alhamdu lillahi Rabbil \'alameen. Ar-Rahmanir Raheem. Maliki yawmid-deen. Iyyaka na\'budu wa iyyaka nasta\'een. Ihdinas-siratal mustaqeem. Siratal-ladheena an\'amta \'alayhim, ghayril maghdubi \'alayhim wa lad-dalleen.',
+                    translation: 'In the name of Allah, the Most Gracious, the Most Merciful. All praise is due to Allah, Lord of the worlds. The Most Gracious, the Most Merciful. Master of the Day of Judgment. You alone we worship, and You alone we ask for help. Guide us to the straight path. The path of those upon whom You have bestowed favor, not of those who have evoked Your anger or of those who are astray.',
+                    audio: 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3'
+                },
+                {
+                    surah: 'Al-Ikhlas (Sincerity)',
+                    ayah: '112:1-4',
+                    arabic: 'قُلْ هُوَ ٱللَّٰهُ أَحَدٌ ﴿١﴾ ٱللَّٰهُ ٱلصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌ ﴿٤﴾',
+                    translit: 'Qul huwallahu ahad. Allahus-samad. Lam yalid wa lam yulad. Wa lam yakul-lahu kufuwan ahad.',
+                    translation: 'Say: He is Allah, the One. Allah, the Eternal Refuge. He neither begets nor is born. Nor is there to Him any equivalent.',
+                    audio: 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/112.mp3'
+                },
+                {
+                    surah: 'Al-Falaq (Daybreak)',
+                    ayah: '113:1-5',
+                    arabic: 'قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ ﴿١﴾ مِن شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ ﴿٤﴾ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾',
+                    translit: 'Qul a\'udhu birabbil-falaq. Min sharri ma khalaq. Wa min sharri ghasiqin idha waqab. Wa min sharrin-naffathati fil-\'uqad. Wa min sharri hasidin idha hasad.',
+                    translation: 'Say: I seek refuge in the Lord of daybreak. From the evil of that which He created. And from the evil of darkness when it settles. And from the evil of the blowers in knots. And from the evil of an envier when he envies.',
+                    audio: 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/113.mp3'
+                },
+                {
+                    surah: 'An-Nas (Mankind)',
+                    ayah: '114:1-6',
+                    arabic: 'قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ ﴿١﴾ مَلِكِ ٱلنَّاسِ ﴿٢﴾ إِلَٰهِ ٱلنَّاسِ ﴿٣﴾ مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ﴿٤﴾ ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ ﴿٥﴾ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ ﴿٦﴾',
+                    translit: 'Qul a\'udhu birabbin-nas. Malikin-nas. Ilahin-nas. Min sharril-waswasil-khannas. Alladhi yuwaswisu fi sudurin-nas. Minal-jinnati wan-nas.',
+                    translation: 'Say: I seek refuge in the Lord of mankind. The Sovereign of mankind. The God of mankind. From the evil of the retreating whisperer. Who whispers in the breasts of mankind. From among the jinn and mankind.',
+                    audio: 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/114.mp3'
+                },
+                {
+                    surah: 'Ayatul Kursi (The Throne Verse)',
+                    ayah: '2:255',
+                    arabic: 'ٱللَّٰهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ',
+                    translit: 'Allahu la ilaha illa huwal hayyul qayyum. La ta\'khudhuhu sinatun wa la nawm. Lahu ma fis-samawati wa ma fil-ard...',
+                    translation: 'Allah! There is no deity except Him, the Ever-Living, the Sustainer of existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth...',
+                    audio: 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/2.mp3'
+                },
+            ];
+
+            function renderQuran() {
+                quranContent.innerHTML = quranData.map((v, i) => `
+              <div class="quran-verse" data-index="${i}">
+                <div class="quran-surah-name">${v.surah} — ${v.ayah}</div>
+                <div class="quran-arabic">${v.arabic}</div>
+                <div class="quran-translit">${v.translit}</div>
+                <div class="quran-translation">"${v.translation}"</div>
+                <button class="audio-btn" data-audio="${v.audio}" data-index="${i}">
+                  ▶ Listen
+                </button>
+              </div>
+            `).join('');
+
+                // Audio handling
+                let currentAudio = null;
+                let currentBtn = null;
+                quranContent.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.audio-btn');
+                    if (!btn) return;
+                    const audioUrl = btn.dataset.audio;
+                    if (currentAudio && currentBtn === btn) {
+                        if (currentAudio.paused) {
+                            currentAudio.play();
+                            btn.classList.add('playing');
+                            btn.textContent = '⏸ Pause';
+                        } else {
+                            currentAudio.pause();
+                            btn.classList.remove('playing');
+                            btn.textContent = '▶ Listen';
+                        }
+                        return;
+                    }
+                    if (currentAudio) {
+                        currentAudio.pause();
+                        if (currentBtn) {
+                            currentBtn.classList.remove('playing');
+                            currentBtn.textContent = '▶ Listen';
+                        }
+                    }
+                    currentAudio = new Audio(audioUrl);
+                    currentBtn = btn;
+                    currentAudio.play();
+                    btn.classList.add('playing');
+                    btn.textContent = '⏸ Pause';
+                    currentAudio.onended = () => {
+                        btn.classList.remove('playing');
+                        btn.textContent = '▶ Listen';
+                        currentAudio = null;
+                        currentBtn = null;
+                    };
+                    currentAudio.onerror = () => {
+                        showToast('Audio unavailable. Please check your connection.');
+                        btn.classList.remove('playing');
+                        btn.textContent = '▶ Listen';
+                    };
+                });
+            }
+
+            // ═══════════════════════════════════════
+            //  TASBIH
+            // ═══════════════════════════════════════
+            function updateTasbihDisplay() {
+                tasbihCountEl.textContent = STATE.tasbih.count;
+                tasbihPhraseLabel.textContent = STATE.tasbih.phrase;
+                tasbihTargetEl.textContent = `Target: ${STATE.tasbih.target}`;
+                tasbihTotalToday.textContent =
+                    `Total today: ${STATE.tasbih.totalToday} dhikr | Target rounds: ${STATE.tasbih.target}`;
+                // Visual feedback
+                if (STATE.tasbih.count >= STATE.tasbih.target && STATE.tasbih.target > 0) {
+                    tasbihCircle.style.borderColor = '#4CAF50';
+                    tasbihCircle.style.boxShadow = '0 8px 32px rgba(76,175,80,0.3), inset 0 2px 8px rgba(255,255,255,0.8)';
+                } else {
+                    tasbihCircle.style.borderColor = 'var(--gold-light)';
+                    tasbihCircle.style.boxShadow =
+                        '0 8px 32px rgba(184,148,75,0.18), inset 0 2px 8px rgba(255,255,255,0.8)';
+                }
+                saveTasbih();
+            }
+
+            function saveTasbih() {
+                const data = {
+                    ...STATE.tasbih,
+                    date: new Date().toDateString(),
+                };
+                localStorage.setItem('noor_tasbih', JSON.stringify(data));
+            }
+
+            tasbihCircle.addEventListener('click', () => {
+                STATE.tasbih.count++;
+                STATE.tasbih.totalToday++;
+                STATE.tasbih.history.push('increment');
+                if (STATE.tasbih.count >= STATE.tasbih.target && STATE.tasbih.target > 0) {
+                    showToast(`✨ Completed! ${STATE.tasbih.phrase} ×${STATE.tasbih.target}`);
+                    // Auto-reset after brief delay
+                    setTimeout(() => {
+                        STATE.tasbih.count = 0;
+                        updateTasbihDisplay();
+                    }, 1500);
+                }
+                updateTasbihDisplay();
+                // Haptic-like vibration
+                if (navigator.vibrate) navigator.vibrate(15);
+            });
+
+            $('#tasbihUndo').addEventListener('click', () => {
+                if (STATE.tasbih.count > 0 && STATE.tasbih.history.length > 0) {
+                    const last = STATE.tasbih.history.pop();
+                    if (last === 'increment') {
+                        STATE.tasbih.count--;
+                        STATE.tasbih.totalToday = Math.max(0, STATE.tasbih.totalToday - 1);
+                    }
+                    updateTasbihDisplay();
+                }
+            });
+
+            $('#tasbihReset').addEventListener('click', () => {
+                STATE.tasbih.count = 0;
+                STATE.tasbih.history = [];
+                updateTasbihDisplay();
+                showToast('Counter reset');
+            });
+
+            $('#tasbihSave').addEventListener('click', () => {
+                saveTasbih();
+                showToast('✅ Progress saved!');
+            });
+
+            $('#tasbihPhrases').addEventListener('click', (e) => {
+                const chip = e.target.closest('.phrase-chip');
+                if (!chip) return;
+                $$('.phrase-chip').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                STATE.tasbih.phrase = chip.dataset.phrase;
+                STATE.tasbih.target = parseInt(chip.dataset.target);
+                STATE.tasbih.count = 0;
+                STATE.tasbih.history = [];
+                updateTasbihDisplay();
+            });
+
+            // ═══════════════════════════════════════
+            //  DUAS
+            // ═══════════════════════════════════════
+            const duasData = [
+                { category: 'Morning & Evening',
+                    arabic: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ',
+                    translation: 'We have entered the morning, and the entire kingdom belongs to Allah. Praise be to Allah. There is none worthy of worship except Allah alone, without partner.',
+                    translit: 'Asbahna wa asbahal-mulku lillah, wal-hamdu lillah, la ilaha illa Allahu wahdahu la sharika lah.' },
+                { category: 'Before Sleep',
+                    arabic: 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا',
+                    translation: 'In Your name, O Allah, I die and I live.',
+                    translit: 'Bismika Allahumma amutu wa ahya.' },
+                { category: 'Anxiety & Distress',
+                    arabic: 'لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ',
+                    translation: 'There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers. (Dua of Yunus AS)',
+                    translit: 'La ilaha illa anta subhanaka inni kuntu minaz-zalimeen.' },
+                { category: 'Seeking Forgiveness',
+                    arabic: 'رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ',
+                    translation: 'My Lord, forgive me and accept my repentance. Indeed, You are the Accepting of repentance, the Merciful.',
+                    translit: 'Rabbighfir li wa tub \'alayya innaka antat-tawwabur-raheem.' },
+                { category: 'Protection',
+                    arabic: 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',
+                    translation: 'In the name of Allah, with whose name nothing in the earth or the heavens can cause harm, and He is the All-Hearing, the All-Knowing. (×3)',
+                    translit: 'Bismillahil-ladhi la yadurru ma\'asmihi shay\'un fil-ardi wa la fis-sama\'i wa huwas-sami\'ul-\'alim.' },
+                { category: 'Gratitude',
+                    arabic: 'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ',
+                    translation: 'Praise be to Allah who fed us, gave us drink, and made us Muslims.',
+                    translit: 'Alhamdu lillahil-ladhi at\'amana wa saqana wa ja\'alana muslimeen.' },
+            ];
+
+            function renderDuas() {
+                duasContent.innerHTML = duasData.map(d => `
+              <div class="dua-card">
+                <div class="dua-category">${d.category}</div>
+                <div class="dua-arabic">${d.arabic}</div>
+                <div class="dua-translation">"${d.translation}"</div>
+                <div style="font-size:0.72rem;color:var(--text-muted);margin-top:4px;">${d.translit}</div>
+              </div>
+            `).join('');
+            }
+
+            // ═══════════════════════════════════════
+            //  99 NAMES OF ALLAH
+            // ═══════════════════════════════════════
+            const namesOfAllah = [
+                { num: 1, arabic: 'ٱللَّٰه', translit: 'Allah', meaning: 'The Greatest Name' },
+                { num: 2, arabic: 'ٱلرَّحْمَٰن', translit: 'Ar-Rahman', meaning: 'The Most Gracious' },
+                { num: 3, arabic: 'ٱلرَّحِيم', translit: 'Ar-Raheem', meaning: 'The Most Merciful' },
+                { num: 4, arabic: 'ٱلْمَلِك', translit: 'Al-Malik', meaning: 'The King' },
+                { num: 5, arabic: 'ٱلْقُدُّوس', translit: 'Al-Quddus', meaning: 'The Most Holy' },
+                { num: 6, arabic: 'ٱلسَّلَٰم', translit: 'As-Salam', meaning: 'The Source of Peace' },
+                { num: 7, arabic: 'ٱلْمُؤْمِن', translit: 'Al-Mu\'min', meaning: 'The Guarantor' },
+                { num: 8, arabic: 'ٱلْمُهَيْمِن', translit: 'Al-Muhaymin', meaning: 'The Guardian' },
+                { num: 9, arabic: 'ٱلْعَزِيز', translit: 'Al-Aziz', meaning: 'The Almighty' },
+                { num: 10, arabic: 'ٱلْجَبَّار', translit: 'Al-Jabbar', meaning: 'The Compeller' },
+                { num: 11, arabic: 'ٱلْمُتَكَبِّر', translit: 'Al-Mutakabbir', meaning: 'The Supreme' },
+                { num: 12, arabic: 'ٱلْخَالِق', translit: 'Al-Khaliq', meaning: 'The Creator' },
+                { num: 13, arabic: 'ٱلْبَارِئ', translit: 'Al-Bari\'', meaning: 'The Evolver' },
+                { num: 14, arabic: 'ٱلْمُصَوِّر', translit: 'Al-Musawwir', meaning: 'The Fashioner' },
+                { num: 15, arabic: 'ٱلْغَفَّار', translit: 'Al-Ghaffar', meaning: 'The Forgiving' },
+                { num: 16, arabic: 'ٱلْقَهَّار', translit: 'Al-Qahhar', meaning: 'The Subduer' },
+                { num: 17, arabic: 'ٱلْوَهَّاب', translit: 'Al-Wahhab', meaning: 'The Bestower' },
+                { num: 18, arabic: 'ٱلرَّزَّاق', translit: 'Ar-Razzaq', meaning: 'The Provider' },
+                { num: 19, arabic: 'ٱلْفَتَّاح', translit: 'Al-Fattah', meaning: 'The Opener' },
+                { num: 20, arabic: 'ٱلْعَلِيم', translit: 'Al-\'Alim', meaning: 'The All-Knowing' },
+                { num: 21, arabic: 'ٱلْقَابِض', translit: 'Al-Qabid', meaning: 'The Withholder' },
+                { num: 22, arabic: 'ٱلْبَاسِط', translit: 'Al-Basit', meaning: 'The Expander' },
+                { num: 23, arabic: 'ٱلْخَافِض', translit: 'Al-Khafid', meaning: 'The Abaser' },
+                { num: 24, arabic: 'ٱلرَّافِع', translit: 'Ar-Rafi\'', meaning: 'The Exalter' },
+                { num: 25, arabic: 'ٱلْمُعِزّ', translit: 'Al-Mu\'izz', meaning: 'The Honourer' },
+                { num: 26, arabic: 'ٱلْمُذِلّ', translit: 'Al-Mudhill', meaning: 'The Humiliator' },
+                { num: 27, arabic: 'ٱلسَّمِيع', translit: 'As-Sami\'', meaning: 'The All-Hearing' },
+                { num: 28, arabic: 'ٱلْبَصِير', translit: 'Al-Basir', meaning: 'The All-Seeing' },
+                { num: 29, arabic: 'ٱلْحَكَم', translit: 'Al-Hakam', meaning: 'The Judge' },
+                { num: 30, arabic: 'ٱلْعَدْل', translit: 'Al-\'Adl', meaning: 'The Just' },
+                { num: 31, arabic: 'ٱللَّطِيف', translit: 'Al-Latif', meaning: 'The Subtle' },
+                { num: 32, arabic: 'ٱلْخَبِير', translit: 'Al-Khabir', meaning: 'The Aware' },
+                { num: 33, arabic: 'ٱلْحَلِيم', translit: 'Al-Halim', meaning: 'The Forbearing' },
+                { num: 34, arabic: 'ٱلْعَظِيم', translit: 'Al-\'Azim', meaning: 'The Magnificent' },
+                { num: 35, arabic: 'ٱلْغَفُور', translit: 'Al-Ghafur', meaning: 'The Forgiver' },
+                { num: 36, arabic: 'ٱلشَّكُور', translit: 'Ash-Shakur', meaning: 'The Appreciative' },
+                { num: 37, arabic: 'ٱلْعَلِيّ', translit: 'Al-\'Aliyy', meaning: 'The Most High' },
+                { num: 38, arabic: 'ٱلْكَبِير', translit: 'Al-Kabir', meaning: 'The Most Great' },
+                { num: 39, arabic: 'ٱلْحَفِيظ', translit: 'Al-Hafiz', meaning: 'The Preserver' },
+                { num: 40, arabic: 'ٱلْمُقِيت', translit: 'Al-Muqit', meaning: 'The Nourisher' },
+                { num: 41, arabic: 'ٱلْحَسِيب', translit: 'Al-Hasib', meaning: 'The Reckoner' },
+                { num: 42, arabic: 'ٱلْجَلِيل', translit: 'Al-Jalil', meaning: 'The Majestic' },
+                { num: 43, arabic: 'ٱلْكَرِيم', translit: 'Al-Karim', meaning: 'The Generous' },
+                { num: 44, arabic: 'ٱلرَّقِيب', translit: 'Ar-Raqib', meaning: 'The Watchful' },
+                { num: 45, arabic: 'ٱلْمُجِيب', translit: 'Al-Mujib', meaning: 'The Responsive' },
+                { num: 46, arabic: 'ٱلْوَاسِع', translit: 'Al-Wasi\'', meaning: 'The All-Encompassing' },
+                { num: 47, arabic: 'ٱلْحَكِيم', translit: 'Al-Hakim', meaning: 'The Wise' },
+                { num: 48, arabic: 'ٱلْوَدُود', translit: 'Al-Wadud', meaning: 'The Loving' },
+                { num: 49, arabic: 'ٱلْمَجِيد', translit: 'Al-Majid', meaning: 'The Glorious' },
+                { num: 50, arabic: 'ٱلْبَاعِث', translit: 'Al-Ba\'ith', meaning: 'The Resurrector' },
+                { num: 51, arabic: 'ٱلشَّهِيد', translit: 'Ash-Shahid', meaning: 'The Witness' },
+                { num: 52, arabic: 'ٱلْحَقّ', translit: 'Al-Haqq', meaning: 'The Truth' },
+                { num: 53, arabic: 'ٱلْوَكِيل', translit: 'Al-Wakil', meaning: 'The Trustee' },
+                { num: 54, arabic: 'ٱلْقَوِيّ', translit: 'Al-Qawiyy', meaning: 'The Strong' },
+                { num: 55, arabic: 'ٱلْمَتِين', translit: 'Al-Matin', meaning: 'The Firm' },
+                { num: 56, arabic: 'ٱلْوَلِيّ', translit: 'Al-Waliyy', meaning: 'The Protector' },
+                { num: 57, arabic: 'ٱلْحَمِيد', translit: 'Al-Hamid', meaning: 'The Praiseworthy' },
+                { num: 58, arabic: 'ٱلْمُحْصِي', translit: 'Al-Muhsi', meaning: 'The Accounter' },
+                { num: 59, arabic: 'ٱلْمُبْدِئ', translit: 'Al-Mubdi\'', meaning: 'The Originator' },
+                { num: 60, arabic: 'ٱلْمُعِيد', translit: 'Al-Mu\'id', meaning: 'The Restorer' },
+                { num: 61, arabic: 'ٱلْمُحْيِي', translit: 'Al-Muhyi', meaning: 'The Giver of Life' },
+                { num: 62, arabic: 'ٱلْمُمِيت', translit: 'Al-Mumit', meaning: 'The Taker of Life' },
+                { num: 63, arabic: 'ٱلْحَيّ', translit: 'Al-Hayy', meaning: 'The Ever-Living' },
+                { num: 64, arabic: 'ٱلْقَيُّوم', translit: 'Al-Qayyum', meaning: 'The Sustainer' },
+                { num: 65, arabic: 'ٱلْوَاجِد', translit: 'Al-Wajid', meaning: 'The Finder' },
+                { num: 66, arabic: 'ٱلْمَاجِد', translit: 'Al-Majid', meaning: 'The Noble' },
+                { num: 67, arabic: 'ٱلْوَاحِد', translit: 'Al-Wahid', meaning: 'The One' },
+                { num: 68, arabic: 'ٱلصَّمَد', translit: 'As-Samad', meaning: 'The Eternal' },
+                { num: 69, arabic: 'ٱلْقَادِر', translit: 'Al-Qadir', meaning: 'The Able' },
+                { num: 70, arabic: 'ٱلْمُقْتَدِر', translit: 'Al-Muqtadir', meaning: 'The Powerful' },
+                { num: 71, arabic: 'ٱلْمُقَدِّم', translit: 'Al-Muqaddim', meaning: 'The Expediter' },
+                { num: 72, arabic: 'ٱلْمُؤَخِّر', translit: 'Al-Mu\'akhkhir', meaning: 'The Delayer' },
+                { num: 73, arabic: 'ٱلْأَوَّل', translit: 'Al-Awwal', meaning: 'The First' },
+                { num: 74, arabic: 'ٱلْآخِر', translit: 'Al-Akhir', meaning: 'The Last' },
+                { num: 75, arabic: 'ٱلظَّاهِر', translit: 'Az-Zahir', meaning: 'The Manifest' },
+                { num: 76, arabic: 'ٱلْبَاطِن', translit: 'Al-Batin', meaning: 'The Hidden' },
+                { num: 77, arabic: 'ٱلْوَالِي', translit: 'Al-Wali', meaning: 'The Governor' },
+                { num: 78, arabic: 'ٱلْمُتَعَالِي', translit: 'Al-Muta\'ali', meaning: 'The Most Exalted' },
+                { num: 79, arabic: 'ٱلْبَرّ', translit: 'Al-Barr', meaning: 'The Source of Goodness' },
+                { num: 80, arabic: 'ٱلتَّوَّاب', translit: 'At-Tawwab', meaning: 'The Acceptor of Repentance' },
+                { num: 81, arabic: 'ٱلْمُنْتَقِم', translit: 'Al-Muntaqim', meaning: 'The Avenger' },
+                { num: 82, arabic: 'ٱلْعَفُوّ', translit: 'Al-\'Afuww', meaning: 'The Pardoner' },
+                { num: 83, arabic: 'ٱلرَّءُوف', translit: 'Ar-Ra\'uf', meaning: 'The Compassionate' },
+                { num: 84, arabic: 'مَالِك ٱلْمُلْك', translit: 'Malik-ul-Mulk', meaning: 'Owner of Sovereignty' },
+                { num: 85, arabic: 'ذُو ٱلْجَلَٰلِ وَٱلْإِكْرَام', translit: 'Dhul-Jalali wal-Ikram',
+                meaning: 'Lord of Majesty & Honour' },
+                { num: 86, arabic: 'ٱلْمُقْسِط', translit: 'Al-Muqsit', meaning: 'The Equitable' },
+                { num: 87, arabic: 'ٱلْجَامِع', translit: 'Al-Jami\'', meaning: 'The Gatherer' },
+                { num: 88, arabic: 'ٱلْغَنِيّ', translit: 'Al-Ghaniyy', meaning: 'The Self-Sufficient' },
+                { num: 89, arabic: 'ٱلْمُغْنِي', translit: 'Al-Mughni', meaning: 'The Enricher' },
+                { num: 90, arabic: 'ٱلْمَانِع', translit: 'Al-Mani\'', meaning: 'The Preventer' },
+                { num: 91, arabic: 'ٱلضَّارّ', translit: 'Ad-Darr', meaning: 'The Afflictor' },
+                { num: 92, arabic: 'ٱلنَّافِع', translit: 'An-Nafi\'', meaning: 'The Benefactor' },
+                { num: 93, arabic: 'ٱلنُّور', translit: 'An-Nur', meaning: 'The Light' },
+                { num: 94, arabic: 'ٱلْهَادِي', translit: 'Al-Hadi', meaning: 'The Guide' },
+                { num: 95, arabic: 'ٱلْبَدِيع', translit: 'Al-Badi\'', meaning: 'The Originator' },
+                { num: 96, arabic: 'ٱلْبَاقِي', translit: 'Al-Baqi', meaning: 'The Everlasting' },
+                { num: 97, arabic: 'ٱلْوَارِث', translit: 'Al-Warith', meaning: 'The Inheritor' },
+                { num: 98, arabic: 'ٱلرَّشِيد', translit: 'Ar-Rashid', meaning: 'The Guide to Right Path' },
+                { num: 99, arabic: 'ٱلصَّبُور', translit: 'As-Sabur', meaning: 'The Patient' },
+            ];
+
+            function renderNames() {
+                namesGrid.innerHTML = namesOfAllah.map(n => `
+              <div class="name-card">
+                <span class="name-number">${n.num}</span>
+                <div class="name-arabic">${n.arabic}</div>
+                <div class="name-translit">${n.translit}</div>
+                <div class="name-meaning">${n.meaning}</div>
+              </div>
+            `).join('');
+            }
+
+            // ═══════════════════════════════════════
+            //  QIBLA COMPASS
+            // ═══════════════════════════════════════
+            const KAABA_LAT = 21.4225;
+            const KAABA_LNG = 39.8262;
+
+            function calculateQiblaBearing(lat, lng) {
+                const lat1 = lat * Math.PI / 180;
+                const lat2 = KAABA_LAT * Math.PI / 180;
+                const dLng = (KAABA_LNG - lng) * Math.PI / 180;
+                const y = Math.sin(dLng) * Math.cos(lat2);
+                const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
+                let bearing = Math.atan2(y, x) * 180 / Math.PI;
+                bearing = (bearing + 360) % 360;
+                return bearing;
+            }
+
+            function updateCompass() {
+                if (!STATE.compassEnabled) return;
+                const bearing = STATE.qiblaBearing;
+                const heading = STATE.compassHeading;
+                if (bearing === null || heading === null) return;
+                // The needle points to North. We rotate the outer ring or adjust the needle.
+                // Here we rotate the entire compass outer to align with magnetic north,
+                // and the needle shows qibla direction relative to the device.
+                const needleRotation = bearing - heading;
+                compassNeedle.style.transform = `translate(-50%, -100%) rotate(${needleRotation}deg)`;
+                qiblaDegreesEl.textContent = `${Math.round(bearing)}°`;
+                qiblaStatus.textContent = `Qibla is ${Math.round(bearing)}° from true north`;
+            }
+
+            let compassWatchId = null;
+
+            function startCompass() {
+                if (typeof DeviceOrientationEvent !== 'undefined') {
+                    // Request permission for iOS
+                    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+                        DeviceOrientationEvent.requestPermission()
+                            .then(perm => {
+                                if (perm === 'granted') {
+                                    setupCompassListener();
+                                } else {
+                                    qiblaStatus.textContent =
+                                        'Compass permission denied. Please enable in settings.';
+                                }
+                            })
+                            .catch(() => {
+                                qiblaStatus.textContent =
+                                'Compass not available. Using calculated bearing only.';
+                            });
+                    } else {
+                        setupCompassListener();
+                    }
+                } else {
+                    qiblaStatus.textContent = 'Compass not supported on this device.';
+                }
+            }
+
+            function setupCompassListener() {
+                STATE.compassEnabled = true;
+                window.addEventListener('deviceorientation', handleOrientation, true);
+                qiblaStatus.textContent = 'Compass active — point your device north';
+                showToast('🧭 Compass activated');
+            }
+
+            function handleOrientation(event) {
+                let heading;
+                if (event.webkitCompassHeading !== undefined) {
+                    heading = event.webkitCompassHeading;
+                } else if (event.alpha !== null) {
+                    heading = 360 - event.alpha;
+                } else {
+                    return;
+                }
+                STATE.compassHeading = (heading + 360) % 360;
+                updateCompass();
+            }
+
+            function stopCompass() {
+                STATE.compassEnabled = false;
+                window.removeEventListener('deviceorientation', handleOrientation, true);
+                if (compassWatchId) {
+                    navigator.compass && navigator.compass.clearWatch && navigator.compass.clearWatch(compassWatchId);
+                }
+            }
+
+            $('#enableCompass').addEventListener('click', () => {
+                if (STATE.userLat && STATE.userLng) {
+                    STATE.qiblaBearing = calculateQiblaBearing(STATE.userLat, STATE.userLng);
+                    qiblaDegreesEl.textContent = `${Math.round(STATE.qiblaBearing)}°`;
+                }
+                startCompass();
+            });
+
+            // ═══════════════════════════════════════
+            //  INITIALIZATION
+            // ═══════════════════════════════════════
+            async function init() {
+                renderQuran();
+                renderDuas();
+                renderNames();
+                updateTasbihDisplay();
+
+                // Get location and prayer times
+                try {
+                    const pos = await getUserLocation();
+                    STATE.qiblaBearing = calculateQiblaBearing(pos.lat, pos.lng);
+                    qiblaDegreesEl.textContent = `${Math.round(STATE.qiblaBearing)}°`;
+                    await fetchPrayerTimes(pos.lat, pos.lng);
+                } catch (err) {
+                    console.warn('Using fallback data:', err.message);
+                    useFallbackPrayerTimes();
+                    STATE.qiblaBearing = calculateQiblaBearing(STATE.userLat, STATE.userLng);
+                    qiblaDegreesEl.textContent = `${Math.round(STATE.qiblaBearing)}°`;
+                }
+                locationInfo.textContent = STATE.userCity || 'Your Location';
+            }
+
+            init();
+
+            // Cleanup on page unload
+            window.addEventListener('beforeunload', () => {
+                stopCompass();
+                saveTasbih();
+            });
+
+            console.log('🕌✨ Noor - Islamic Companion App Ready');
+            console.log('🌙 May this app be a source of blessings for all who use it.');
+            console.log('📿 Features: Prayer Times | Quran | Tasbih | Duas | 99 Names | Qibla');
+        })();
+    </script>
+</body>
+</html>
